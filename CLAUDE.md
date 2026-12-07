@@ -13,7 +13,7 @@ work on both.
   watch. Wrong moves get a one-sentence explanation and a retry.
 - Counters for comparisons and swaps count correct moves only, so learners can
   later see why merge sort scales better.
-- Fixed starting hand: 7, 3, 9, 2, 8, 4, 1, 6. Ace is low (1). Use one suit
+- Fixed starting hand: 7, 3, 9, 2, 8, 4, 1, 6. Ace is low (1). Use spades as the suit
   for all cards in the first lesson. Suits never affect the sort.
 - Show a short note on the page that Aces are low.
 
@@ -47,8 +47,8 @@ work on both.
   card, two jokers, and a card back.
 - NEVER generate, edit, rename, move, or replace image files. NEVER create
   substitute art. Treat art/cards/ as read-only.
-- Map rank to filename in ONE small lookup file in js/ui/. I will paste the
-  real file names in my prompts.
+- Map rank to filename in ONE small lookup file in js/ui/. File names are in art/cards/.
+  Read them from the folder.
 - If an image is missing or fails to load, show a plain rectangle with the
   rank as text instead.
 - Keep pixel art crisp: use image-rendering: pixelated, and scale only by whole
@@ -76,6 +76,14 @@ work on both.
 - Cover: the fixed hand, an already sorted hand, a reverse-ordered hand.
 - Run the tests after every logic change and report the result. If I need to
   install anything to run them, tell me before doing anything else.
+- Expected results for the fixed hand (7, 3, 9, 2, 8, 4, 1, 6), checked by
+  hand with physical cards:
+  - Swaps: 17
+  - Passes: 7
+  - Comparisons: 28 when each pass skips the already-sorted cards at the end
+    (this is the version the lesson uses). 49 if passes do not shrink.
+  - Tests must assert these numbers. If the logic gives different numbers,
+    the logic is wrong. Do not change the expected numbers to match it.
 
 ## How to work with me
 - Before writing code, read the relevant files and give me a short plan. Wait
@@ -93,5 +101,5 @@ work on both.
 - I can play the lesson start to finish on a laptop and on a phone, in both
   orientations.
 - Every wrong move shows a clear, specific explanation.
-- Counters match what I calculated by hand for the fixed hand.
+- Counters match the expected results in the Testing section.
 - Images stay sharp, and no file in art/cards/ has been modified.

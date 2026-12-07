@@ -1,0 +1,5 @@
+# Process Log - This file acts as a list of moments that mattered when working with an AI agent.
+
+## First Prompt : Orientation
+- The agent confidently stated that the fixed hand takes 15 swaps to sort, which is incorrect. When done physically, I got 7 passes, 17 swaps, and 28 comparisons. I updated the context file to check for these results when testing.
+- The agent caught a security issue for reading the pixels of the card images on a canvas, and proposed two changes.
