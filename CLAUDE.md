@@ -47,8 +47,9 @@ work on both.
   card, two jokers, and a card back.
 - NEVER generate, edit, rename, move, or replace image files. NEVER create
   substitute art. Treat art/cards/ as read-only.
-- Map rank to filename in ONE small lookup file in js/ui/. File names are in art/cards/.
-  Read them from the folder.
+- Map rank to filename in ONE small lookup file in js/ui/. The real file names
+  are in art/cards/ (for example card_spades_07.png and card_spades_A.png);
+  read them from the folder.
 - If an image is missing or fails to load, show a plain rectangle with the
   rank as text instead.
 - Keep pixel art crisp: use image-rendering: pixelated, and scale only by whole
@@ -56,6 +57,14 @@ work on both.
 - Every card image needs alt text such as "7 of spades".
 - Highlights, selection, and sorted states are drawn with CSS borders or glows
   around the same image, not with extra art.
+- The visible card inside each 64x64 image is a fixed size, measured from the
+  Kenney art: 42px wide by 60px tall, starting 11px from the left and 2px
+  from the top. This is identical in every card image. These four numbers are
+  constants in js/ui/card-metrics.js and nowhere else. Highlight wrappers use
+  them (times the current whole-number scale). Do not measure images at
+  runtime, do not write a script to generate these values, and do not copy
+  the numbers into other files. If the art ever changes, I will update the
+  constants myself.
 
 ## Layout rules
 - Landscape and wide screens: all 8 cards in one row.
