@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Lesson page: sorting a hand of playing cards. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card Sorting Lessons</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Sorting a Hand of Cards</h1>
+    <p class="note">Aces are low: an Ace counts as 1.</p>
+
+    <p class="hint" id="layout-hint">
+      <span>Tip: turn your phone sideways to see one row.</span>
+      <button type="button" id="dismiss-hint" aria-label="Dismiss tip">&times;</button>
+    </p>
+
+    <ul class="hand" id="hand" aria-label="Your hand"></ul>
+  </main>
+
+  <script src="js/logic/hands.js"></script>
+  <script src="js/ui/card-metrics.js"></script>
+  <script src="js/ui/card-images.js"></script>
+  <script src="js/ui/card-view.js"></script>
+  <script src="js/ui/main.js"></script>
+</body>
+</html>
