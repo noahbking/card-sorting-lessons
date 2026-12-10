@@ -1,0 +1,199 @@
+/* Page layout, card sizing at whole-number scales, and the portrait hint. */
+
+/* Card sizes come from js/ui/card-metrics.js via CSS variables
+   (--image-size, --visible-left, --visible-top, --visible-width,
+   --visible-height), set by CardView.publishMetrics(). */
+:root {
+  --scale: 1; /* whole numbers only: 1 = 64px cards, 2 = 128px cards */
+  --px: calc(var(--scale) * 1px); /* one art pixel at the current scale */
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #f4f1ea;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin: 0 0 0.25rem;
+}
+
+.note {
+  margin: 0 0 1rem;
+}
+
+/* Hint: hidden unless the two-row layout is showing. */
+.hint {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.hint button {
+  min-width: 32px;
+  min-height: 32px;
+  border: none;
+  background: none;
+  font-size: 1.1rem;
+  color: #666;
+  cursor: pointer;
+}
+
+/* The `hidden` attribute normally hides things, but `display: flex` below
+   would override it, so say explicitly that hidden wins. */
+.hint[hidden] {
+  display: none !important;
+}
+
+/* The hand: one row of 8. The transparent edges of each image already leave
+   space between cards, so no gap is needed. */
+.hand {
+  display: grid;
+  grid-template-columns: repeat(8, auto);
+  justify-content: center;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The full image square, which keeps the spacing between cards. */
+.card-slot {
+  position: relative;
+  width: calc(var(--image-size) * var(--px));
+  height: calc(var(--image-size) * var(--px));
+}
+
+/* Sized exactly to the visible card, so borders and glows hug the card. */
+.card-face {
+  position: absolute;
+  left: calc(var(--visible-left) * var(--px));
+  top: calc(var(--visible-top) * var(--px));
+  width: calc(var(--visible-width) * var(--px));
+  height: calc(var(--visible-height) * var(--px));
+  overflow: hidden;
+}
+
+/* The art, moved up and left so its visible card lines up with .card-face. */
+.card-img {
+  position: absolute;
+  left: calc(var(--visible-left) * var(--px) * -1);
+  top: calc(var(--visible-top) * var(--px) * -1);
+  width: calc(var(--image-size) * var(--px));
+  height: calc(var(--image-size) * var(--px));
+  image-rendering: pixelated;
+  display: block;
+}
+
+/* Plain rectangle shown when an image fails to load. */
+.card-fallback {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid #222;
+  font-weight: bold;
+  font-size: calc(16 * var(--px));
+}
+
+/* Card states, drawn as outlines around the visible card. An outline sits
+   outside the element and does not change its size, so the art never moves.
+   Widths are whole art pixels (2 x --px), so they stay crisp at every scale.
+   Compared and sorted differ in both color and line style. */
+.card-slot.is-compared .card-face {
+  outline: calc(2 * var(--px)) solid #d97706;
+}
+
+.card-slot.is-sorted .card-face {
+  outline: calc(2 * var(--px)) dashed #2e7d32;
+}
+
+/* The question, buttons, feedback, and counters below the hand. */
+.question {
+  margin: 1rem 0 0.75rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.controls button {
+  min-width: 120px;
+  min-height: 48px; /* comfortable tap size */
+  padding: 0 1rem;
+  font: inherit;
+  font-size: 1rem;
+  border: 2px solid #222;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  cursor: pointer;
+  touch-action: manipulation; /* no double-tap zoom delay on phones */
+}
+
+.controls button:focus-visible {
+  outline: 3px solid #1565c0;
+  outline-offset: 2px;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Fixed minimum height so messages appearing don't push the counters around. */
+.feedback {
+  min-height: 4.5em;
+  margin: 0.75rem 0;
+  text-align: center;
+}
+
+.feedback p {
+  margin: 0.25rem 0;
+}
+
+.pass-message {
+  color: #2e7d32;
+}
+
+.explanation {
+  color: #a23b00;
+}
+
+.counters {
+  margin: 0;
+  text-align: center;
+}
+
+/* Breakpoints are based on width only. They follow from the 64px image:
+   8 cards x 64px + 32px = 544px for one row at 1x (rounded up to 600px). */
+
+/* Narrow: two rows of 4 at 1x, and show the hint. */
+@media (max-width: 599px) {
+  .hand {
+    grid-template-columns: repeat(4, auto);
+  }
+  .hint {
+    display: flex;
+  }
+}
+
+/* Wide: one row of 8 at 2x. 8 cards x 128px + 32px page padding = 1056px,
+   plus about 32px spare so a vertical scrollbar can't push the row over the
+   edge = 1088px. */
+@media (min-width: 1088px) {
+  :root {
+    --scale: 2;
+  }
+}
