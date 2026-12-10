@@ -1,12 +1,9 @@
-// Starts the page: draws the starting hand and wires up the dismissible hint.
+// Starts the page: begins the bubble sort lesson and wires up the dismissible hint.
 
 (function () {
   CardView.publishMetrics();
 
-  const handList = document.getElementById('hand');
-  Hands.FIXED_HAND.forEach(function (rank) {
-    handList.appendChild(CardView.createCard(rank));
-  });
+  BubbleLesson.start(Hands.FIXED_HAND);
 
   const hint = document.getElementById('layout-hint');
   document.getElementById('dismiss-hint').addEventListener('click', function () {

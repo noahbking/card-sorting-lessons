@@ -20,14 +20,19 @@ const CardImages = (function () {
     return FOLDER + 'card_' + SUIT + '_' + FILE_RANK[rank] + '.png';
   }
 
+  // Rank on its own, e.g. "7" or "Ace".
+  function rankNameFor(rank) {
+    return RANK_NAME[rank] || String(rank);
+  }
+
   // Alt text, e.g. "7 of spades" or "Ace of spades".
   function nameFor(rank) {
-    return (RANK_NAME[rank] || String(rank)) + ' of ' + SUIT;
+    return rankNameFor(rank) + ' of ' + SUIT;
   }
 
   function labelFor(rank) {
     return RANK_LABEL[rank] || String(rank);
   }
 
-  return { fileFor: fileFor, nameFor: nameFor, labelFor: labelFor };
+  return { fileFor: fileFor, nameFor: nameFor, labelFor: labelFor, rankNameFor: rankNameFor };
 })();

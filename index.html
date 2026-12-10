@@ -18,12 +18,31 @@
     </p>
 
     <ul class="hand" id="hand" aria-label="Your hand"></ul>
+
+    <p class="question" id="question" aria-live="polite"></p>
+
+    <div class="controls">
+      <button type="button" id="swap-button">Swap</button>
+      <button type="button" id="keep-button">Don't swap</button>
+    </div>
+
+    <div class="feedback" id="feedback" aria-live="polite">
+      <p class="pass-message" id="pass-message"></p>
+      <p class="explanation" id="explanation"></p>
+    </div>
+
+    <p class="counters">
+      Comparisons: <span id="comparisons">0</span>
+      &middot; Swaps: <span id="swaps">0</span>
+    </p>
   </main>
 
   <script src="js/logic/hands.js"></script>
+  <script src="js/logic/bubble-sort.js"></script>
   <script src="js/ui/card-metrics.js"></script>
   <script src="js/ui/card-images.js"></script>
   <script src="js/ui/card-view.js"></script>
+  <script src="js/ui/bubble-lesson.js"></script>
   <script src="js/ui/main.js"></script>
 </body>
 </html>

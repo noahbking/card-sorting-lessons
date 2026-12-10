@@ -103,6 +103,79 @@ h1 {
   font-size: calc(16 * var(--px));
 }
 
+/* Card states, drawn as outlines around the visible card. An outline sits
+   outside the element and does not change its size, so the art never moves.
+   Widths are whole art pixels (2 x --px), so they stay crisp at every scale.
+   Compared and sorted differ in both color and line style. */
+.card-slot.is-compared .card-face {
+  outline: calc(2 * var(--px)) solid #d97706;
+}
+
+.card-slot.is-sorted .card-face {
+  outline: calc(2 * var(--px)) dashed #2e7d32;
+}
+
+/* The question, buttons, feedback, and counters below the hand. */
+.question {
+  margin: 1rem 0 0.75rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.controls button {
+  min-width: 120px;
+  min-height: 48px; /* comfortable tap size */
+  padding: 0 1rem;
+  font: inherit;
+  font-size: 1rem;
+  border: 2px solid #222;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  cursor: pointer;
+  touch-action: manipulation; /* no double-tap zoom delay on phones */
+}
+
+.controls button:focus-visible {
+  outline: 3px solid #1565c0;
+  outline-offset: 2px;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Fixed minimum height so messages appearing don't push the counters around. */
+.feedback {
+  min-height: 4.5em;
+  margin: 0.75rem 0;
+  text-align: center;
+}
+
+.feedback p {
+  margin: 0.25rem 0;
+}
+
+.pass-message {
+  color: #2e7d32;
+}
+
+.explanation {
+  color: #a23b00;
+}
+
+.counters {
+  margin: 0;
+  text-align: center;
+}
+
 /* Breakpoints are based on width only. They follow from the 64px image:
    8 cards x 64px + 32px = 544px for one row at 1x (rounded up to 600px). */
 
